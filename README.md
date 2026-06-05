@@ -1,79 +1,79 @@
-# 🚀 VOICEAGENT
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM-76B900?logo=nvidia&logoColor=white)](https://build.nvidia.com) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/HayreBuilds/voiceagent/pulls)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/HayreBuilds/voiceagent/ci.yml?branch=main)](https://github.com/HayreBuilds/voiceagent/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![NVIDIA NIM](https://img.shields.io/badge/NVIDIA-NIM-76B900?logo=nvidia&logoColor=white)](https://build.nvidia.com)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/HayreBuilds/voiceagent/pulls)
-[![Star History](https://img.shields.io/github/stars/HayreBuilds/voiceagent?style=social)](https://github.com/HayreBuilds/voiceagent/stargazers)
+# VoiceAgent Builder — No-Code AI Phone Agent Platform
 
-**Real-time Voice AI Agent with Magpie-TTS & NemoGuard.**
+> Give any business a 24/7 AI phone agent in 10 minutes. No code required.
 
-> **VOICEAGENT** is a high-performance full-stack application leveraging the latest NVIDIA NIM APIs to solve complex domain-specific challenges with state-of-the-art AI.
+VoiceAgent Builder lets dentists, restaurants, law firms, and any small business configure an AI phone agent that answers calls, books appointments, handles FAQs, and escalates to humans — using their own cloned voice.
 
----
+## Features
 
-## ✨ Key Features
+- **Zero-Shot Voice Cloning** — Magpie TTS clones owner's voice from 10-second sample
+- **Real-Time Transcription** — Parakeet-CTC processes caller speech in real time
+- **Smart Topic Control** — NemoGuard keeps agent on-topic for that business
+- **Multilingual Support** — RIVA handles callers in any language automatically
+- **Knowledge Base RAG** — Agent retrieves answers from business FAQ/documents
+- **Jailbreak Protection** — Prevents callers from manipulating the agent
+- **Human Escalation** — Detects when to hand off and does so gracefully
+- **Call Analytics** — Dashboard with call logs, resolution rates, common queries
 
-- **🧠 Powered by NVIDIA NIM**: Seamless integration with specialized AI endpoints.
-- **⚛️ Modern Tech Stack**: Built with React, Express, and TypeScript.
-- **🛡️ Enterprise Ready**: Includes security middleware, PII detection, and rate limiting.
-- **⚡ Real-time Processing**: Streaming support for LLM responses and real-time data visualization.
-- **🎨 Premium UI**: Beautiful, responsive interface designed for power users.
+## Tech Stack
 
----
+- **Frontend**: React 18 + TypeScript + Tailwind CSS + Vite
+- **Backend**: Node.js + Express + TypeScript
+- **Telephony**: Twilio (BYOK) / WebRTC for browser calls
+- **Database**: SQLite for agent config + call logs
+- **AI**: 8 NVIDIA NIM endpoints
 
-## 🚀 Quick Start
+## Quick Start
 
-### 1. Configure Environment
-Create a `.env` file in the root directory:
+```bash
+git clone https://github.com/HayreBuilds/voiceagent.git
+cd voiceagent
+cp .env.example .env
+# Add NVIDIA_API_KEY (+ TWILIO_* keys for phone calls)
+
+cd backend && npm install
+cd ../frontend && npm install
+
+cd backend && npm run dev
+cd ../frontend && npm run dev
+```
+
+## Environment Variables
+
 ```env
-NVIDIA_API_KEY=nvapi-your-key-here
+NVIDIA_API_KEY=your_key_here
+TWILIO_ACCOUNT_SID=optional_for_real_calls
+TWILIO_AUTH_TOKEN=optional_for_real_calls
+TWILIO_PHONE_NUMBER=optional
 PORT=3001
 ```
 
-### 2. Install & Run
-```bash
-# Install dependencies
-npm install
+## API Endpoints
 
-# Start development server
-npm run dev
-```
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/api/agents` | Create a new voice agent |
+| PUT | `/api/agents/:id` | Update agent configuration |
+| GET | `/api/agents` | List all agents |
+| POST | `/api/agents/:id/clone-voice` | Upload voice sample for cloning |
+| POST | `/api/agents/:id/knowledge` | Add FAQ/document to knowledge base |
+| POST | `/api/calls/inbound` | Handle inbound call webhook |
+| GET | `/api/calls` | Get call history |
+| GET | `/api/analytics` | Get agent performance analytics |
 
----
+## NVIDIA Endpoints Used
 
-## 🛠️ Tech Stack
+- `parakeet-ctc-1.1b-asr` — Real-time caller transcription
+- `magpie-tts-zeroshot` — Owner voice cloning
+- `Background Noise Removal` — Call audio preprocessing
+- `nemotron-3-nano-30b-a3b` — Conversation understanding
+- `llama-3.1-nemoguard-8b-topic-control` — Business topic enforcement
+- `nemojail-jailbreak-detect` — Caller manipulation prevention
+- `riva-translate-4b-instruct` — Automatic language handling
+- `nv-embedqa-e5-v5` — FAQ knowledge retrieval
 
-- **Frontend**: React 18, Tailwind CSS, Lucide Icons, Axios
-- **Backend**: Node.js, Express, TypeScript, Helmet, Morgan
-- **AI Models**: NVIDIA NIM (Nemotron, LLaMA-Vision, ESMFold, etc.)
+## License
 
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) to get started.
-
----
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-## 💖 Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=HayreBuilds/voiceagent&type=Date)](https://star-history.com/#HayreBuilds/voiceagent&Date)
-
----
-
-## 🛡️ Badge
-
-Add this to your own project's README to show you use **VOICEAGENT**:
-
-[![Powered by VOICEAGENT](https://img.shields.io/badge/Powered--by-VOICEAGENT-blue)](https://github.com/HayreBuilds/voiceagent)
-
-```md
-[![Powered by VOICEAGENT](https://img.shields.io/badge/Powered--by-VOICEAGENT-blue)](https://github.com/HayreBuilds/voiceagent)
-```
+MIT
